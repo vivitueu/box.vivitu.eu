@@ -321,6 +321,7 @@ dialog::backdrop{background:rgba(10,6,3,.82)}
   .carousel .track,.carousel .slide img,.card h3 button::after{transition:none}
   .card:hover .carousel .slide img{transform:none}
 }
+.card .dims{font-size:13px;letter-spacing:.04em;color:var(--muted,#A68F6E);margin:6px 0 0;line-height:1.6}
 </style>
 <style>#mystery-group{position:relative;overflow:hidden}#mystery-group .wrap{position:relative;z-index:1}#mystery-group .scene{position:absolute;inset:0;opacity:.4;pointer-events:none;-webkit-mask-image:linear-gradient(transparent 20%,#000 55%,#000 88%,transparent);mask-image:linear-gradient(transparent 20%,#000 55%,#000 88%,transparent)}#mystery-group .scene img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:max(100%,1000px);height:auto;display:block;-webkit-mask-image:linear-gradient(transparent,#000 38%);mask-image:linear-gradient(transparent,#000 38%)}.hat{width:120px;height:auto;display:block;margin:64px auto 6px}</style>
 </head>
@@ -619,7 +620,7 @@ var BOXES = [
  {n:"14",name:"The Whole Story",desc:"the size of a life well kept",
   finish:"Hand-finished vintage finish in warm brown, leather-look straps and twin brass locks.",
   sizes:[{label:"40 cm",price:"€99",outer:"40 × 23.5 × 16.5 cm",inner:"38 × 19.5 × 9.5 cm",weight:"1.13 kg"},
-         {label:"50 cm",price:"€149",outer:"50 × 30 × 30 cm",inner:"43 × 26 × 17.5 cm",weight:"1.7 kg"}],
+         {label:"45 cm",price:"€149",outer:"45 × 30.5 × 20 cm",inner:"43 × 26 × 17.5 cm",weight:"1.7 kg"}],
   story:"Warm wood, leather straps, brass that has seen things. The size of a life well kept, filled with your photographs — not one chapter, but the whole story. In two sizes: the smaller for the moments closest to your heart, the larger when a whole family’s history needs room."}
 ];
 
@@ -716,7 +717,7 @@ function makeCard(b, i){
   desc.textContent = b.desc.charAt(0).toUpperCase() + b.desc.slice(1) + ".";
   var price = document.createElement("p"); price.className = "price";
   price.textContent = cardPrice(b);
-  meta.appendChild(h3); meta.appendChild(desc); meta.appendChild(price);
+  meta.appendChild(h3); meta.appendChild(desc); meta.appendChild(price); var dims=document.createElement("p"); dims.className="dims"; dims.textContent="approx. "+b.sizes.map(function(x){return (b.sizes.length>1?x.price+" · ":"")+x.outer;}).join("  /  "); meta.appendChild(dims);
   card.appendChild(meta);
   return card;
 }
@@ -750,9 +751,8 @@ var lbCarousel = null, current = null, currentSize = 0;
 function detailRows(b, s){
   var rows = [];
   if (b.sizes.length > 1)
-    rows.push(["Sizes", b.sizes.map(function(x){ return x.label + " — " + x.price; }).join(" · ")]);
-  rows.push(["Outer", s.outer + "  (W × D × H)"]);
-  if (s.inner) rows.push(["Inner", s.inner + "  (W × D × H)"]);
+    rows.push(["Sizes", b.sizes.map(function(x){ return x.label + " — " + x.price + " · " + x.outer; }).join("  /  ")]);
+  rows.push(["Outer", "approx. " + s.outer + "  (W × D × H)"]);
   if (s.weight) rows.push(["Weight", s.weight]);
   rows.push(["Finish", b.finish]);
   rows.push(["Handmade", "Made by hand in a vintage finish, so dimensions are approximate " +
