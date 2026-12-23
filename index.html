@@ -533,9 +533,9 @@ dialog::backdrop{background:rgba(10,6,3,.82)}
 <h2>Give the story. Let them choose the photos.</h2>
 <p>Digital delivery by email, ready to give.</p>
 <div class="gift-grid">
-<figure><img src="gift-card-49.jpg" alt="Gift Card Small"><figcaption><a class="btn" href="https://gallery.vivitu.eu/treasurebox/store/product/mystery-treasure-box-gift-card/">Gift Card — €49 Small</a></figcaption></figure>
-<figure><img src="gift-card-99.jpg" alt="Gift Card Medium"><figcaption><a class="btn" href="https://gallery.vivitu.eu/treasurebox/store/product/mystery-treasure-box-gift-card/">Gift Card — €99 Medium</a></figcaption></figure>
-<figure><img src="gift-card-149.jpg" alt="Gift Card Big"><figcaption><a class="btn" href="https://gallery.vivitu.eu/treasurebox/store/product/mystery-treasure-box-gift-card/">Gift Card — €149 Big</a></figcaption></figure>
+<figure><img src="gift-card-49.jpg" alt="Gift Card Small"><figcaption><a class="btn" href="https://gallery.vivitu.eu/treasurebox/store/product/gift-card-mini/">Gift Card — €49 Small</a></figcaption></figure>
+<figure><img src="gift-card-99.jpg" alt="Gift Card Medium"><figcaption><a class="btn" href="https://gallery.vivitu.eu/treasurebox/store/product/gift-card-medium/">Gift Card — €99 Medium</a></figcaption></figure>
+<figure><img src="gift-card-149.jpg" alt="Gift Card Big"><figcaption><a class="btn" href="https://gallery.vivitu.eu/treasurebox/store/product/gift-card-max/">Gift Card — €149 Big</a></figcaption></figure>
 </div>
 </section>
 
@@ -751,7 +751,7 @@ function makeCard(b, i){
   desc.textContent = b.desc.charAt(0).toUpperCase() + b.desc.slice(1) + ".";
   var price = document.createElement("p"); price.className = "price";
   price.textContent = cardPrice(b);
-  meta.appendChild(h3); meta.appendChild(desc); meta.appendChild(price); var dims=document.createElement("p"); dims.className="dims"; dims.innerHTML=b.sizes.map(function(x){return (x.label?x.label+" — ":"")+x.price;}).join("<br>"); meta.appendChild(dims);
+  meta.appendChild(h3); meta.appendChild(desc); meta.appendChild(price); 
   card.appendChild(meta);
   return card;
 }
