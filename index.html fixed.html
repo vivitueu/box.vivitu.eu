@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Vivitu — The Treasure Box. Mystery Treasure Boxes filled with your photographs: a gift, a mystery game, and an opening to remember.">
+<link rel="icon" href="data:,">
+<title>Vivitu — The Treasure Box</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wall:#16100B; --wall-2:#1E150E; --wall-3:#120C07;
+  --beige:#E7DCC6; --beige-deep:#DCCBA9; --ink-on-beige:#2A1D12; --body-on-beige:#4A3826;
+  --cream:#F1E8D8; --body:#D9CBB2; --muted:#A68F6E;
+  --burgundy:#5C2129; --emerald:#1E3A2F; --brass:#C6A15B; --brass-dark:#8A6D3B;
+  --hairline:rgba(198,161,91,.32); --hairline-beige:#C9B48C;
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Jost",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--wall);color:var(--body);font-family:var(--serif);
+  font-size:18px;line-height:1.75;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:1px solid var(--brass);outline-offset:4px}
+.wrap{width:min(1240px,100% - 128px);margin-inline:auto}
+@media(max-width:760px){.wrap{width:calc(100% - 48px)}}
+section{padding:140px 0;position:relative}
+@media(max-width:760px){section{padding:80px 0}}
+h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--cream);margin:0;line-height:1.15}
+h2{font-size:clamp(30px,4vw,42px);max-width:680px}
+.eyebrow{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.32em;
+  text-transform:uppercase;color:var(--brass);margin:0 0 32px}
+.lede{max-width:600px;margin:32px 0 0}
+.pull{font-style:italic;font-size:22px;color:var(--cream);margin:48px 0 0}
+.rule{border:0;border-top:1px solid var(--hairline);margin:48px 0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;
+  padding:14px 36px;border:1px solid var(--cream);background:transparent;color:var(--cream);
+  font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.22em;
+  text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .3s,color .3s}
+.btn:hover{background:var(--cream);color:var(--wall)}
+.textlink{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.22em;
+  text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--brass);
+  padding-bottom:4px;transition:color .3s}
+.textlink:hover{color:var(--brass)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;color:var(--cream);
+  transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(18,12,7,.94);border-bottom-color:var(--hairline);
+  backdrop-filter:blur(10px)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:32px;height:72px}
+.brand{display:flex;align-items:center;gap:16px;text-decoration:none;min-height:52px}
+.brand img{height:38px;width:auto}
+.brand span{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;white-space:nowrap}
+nav.main{display:flex;align-items:center;gap:36px}
+nav.main a{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.18em;
+  text-transform:uppercase;text-decoration:none;padding:14px 0;min-height:44px;
+  display:inline-flex;align-items:center;transition:color .3s}
+nav.main a:hover{color:var(--brass)}
+.menu-btn{display:none;background:none;border:0;color:inherit;cursor:pointer;
+  font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.22em;
+  text-transform:uppercase;padding:14px 0;min-height:48px}
+@media(max-width:860px){
+  .nav-in{height:60px}
+  .brand img{height:32px}
+  .brand span{display:none}
+  .menu-btn{display:block}
+  nav.main{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;
+    align-items:flex-start;gap:4px;padding:20px 24px 28px;background:var(--wall-3);
+    color:var(--cream);border-bottom:1px solid var(--hairline)}
+  nav.main.open{display:flex}
+  nav.main a{padding:12px 0}
+}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;
+  background:var(--wall-3);color:var(--cream);padding:0;overflow:hidden}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 66%}
+.hero::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(18,12,7,.62),transparent 24%),linear-gradient(to top,rgba(18,12,7,.88),rgba(18,12,7,.38) 50%,transparent 72%)}
+.hero-in{position:relative;z-index:2;padding:160px 0 72px;width:min(1240px,100% - 128px);margin-inline:auto}
+.hero h1{color:var(--cream);font-size:clamp(40px,6vw,66px);line-height:1.08;
+  letter-spacing:-.01em;max-width:680px}
+.hero .sub{max-width:480px;margin:32px 0 0;font-size:18px;line-height:1.7;color:var(--body)}
+.hero-ctas{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:32px;margin-top:48px}
+.scroll-cue{position:absolute;right:64px;bottom:72px;z-index:2;display:flex;flex-direction:column;
+  align-items:center;gap:12px;font-family:var(--sans);font-size:10px;letter-spacing:.32em;
+  text-transform:uppercase;color:var(--cream)}
+.scroll-cue::after{content:"";width:1px;height:48px;background:var(--brass)}
+@media(max-width:760px){.hero-in{width:calc(100% - 48px);padding-bottom:56px}.scroll-cue{display:none}}
+
+
+/* tier band v10 — larger exact 4:5 photos, spread wording, detective separated */
+.tier-band{padding:84px 0 76px;background:radial-gradient(ellipse 45% 70% at 92% 18%,rgba(92,33,41,.34),transparent 70%),radial-gradient(ellipse 40% 55% at 18% 0%,rgba(198,161,91,.12),transparent 70%),var(--wall);color:var(--body)}
+.tier-in{width:min(1560px,100% - 72px);margin-inline:auto;border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline);padding:64px 0 56px}
+.tier-intro{text-align:center;margin-bottom:58px}
+.tier-intro .eyebrow{margin-bottom:22px;letter-spacing:.52em}
+.tier-intro .eyebrow::after{content:"";display:block;width:56px;border-top:1px solid var(--brass);margin:20px auto 0}
+.tier-intro h2{font-size:clamp(38px,3.4vw,56px);line-height:1.25}
+.tier-intro h2 em{font:inherit;color:inherit}
+.tier-grid{display:grid;grid-template-columns:1fr 1fr 1fr .92fr;gap:36px;align-items:start}
+.tier{text-align:center}
+.tier img{width:100%;aspect-ratio:4/5;object-fit:contain;border:1px solid var(--hairline)}
+.tier .price{font-size:52px;color:var(--cream);line-height:1;margin:36px 0 20px}
+.tier .size{font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.52em;text-transform:uppercase;color:var(--brass);margin:0}
+.tier .size::after{content:"";display:block;width:46px;border-top:1px solid var(--brass);margin:20px auto 24px}
+.tier .mats{font-style:italic;font-size:21px;line-height:1.95;color:var(--body);margin:0}
+.tier-detective{border-left:1px solid var(--hairline);padding-left:48px;margin-left:20px}
+/* v33 detective cascade — screenshot arrangement, smaller tilted cards; duck back top-left, footprint middle-right, Golden Tap front bottom-left whole, no added frame */
+.detective-stack{position:relative;aspect-ratio:17/29;max-width:340px;margin:6px auto 0}
+.detective-stack img{position:absolute;height:auto;object-fit:contain;border:0;outline:0;box-shadow:0 24px 48px rgba(0,0,0,.72)}
+.detective-stack .d-duck{top:0;left:0;width:68%;transform:rotate(4deg);z-index:1}
+.detective-stack .d-foot{top:15%;right:0;width:66%;transform:rotate(-4deg);z-index:2}
+.detective-stack .d-golden{bottom:0;left:5%;width:62%;transform:rotate(3deg);z-index:3}
+.detective-cap{text-align:center;margin-top:30px}
+.detective-cap .dc-title{font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.38em;text-transform:uppercase;color:var(--brass);margin:0}
+.detective-cap .dc-sub{font-style:italic;font-size:20px;color:var(--body);margin:12px 0 0}
+.tier-foot{display:flex;align-items:center;gap:42px;margin:76px auto 0;max-width:1080px}
+.tier-foot::before,.tier-foot::after{content:"";flex:1;border-top:1px solid var(--hairline)}
+.tier-foot p{font-size:clamp(28px,2.8vw,44px);color:var(--cream);margin:0;white-space:nowrap}
+@media(max-width:1100px){.tier-grid{grid-template-columns:1fr 1fr 1fr;gap:30px}.tier-detective{grid-column:1/-1;border-left:0;border-top:1px solid var(--hairline);padding:52px 0 0;margin-left:0}.detective-stack{max-width:340px;margin-inline:auto}}
+@media(max-width:760px){.tier-band{padding:56px 0}.tier-in{width:calc(100% - 40px);padding:48px 0 44px}.tier-grid{grid-template-columns:1fr;gap:60px}.tier img{max-width:460px;margin-inline:auto}.tier-foot p{white-space:normal;text-align:center}.detective-stack{aspect-ratio:17/30;max-width:340px}}
+
+/* manifesto on warm beige */
+.manifesto{background:radial-gradient(ellipse 70% 55% at 50% 0%,rgba(198,161,91,.28),transparent 70%),var(--beige);
+  color:var(--body-on-beige);text-align:center}
+.manifesto .col{max-width:640px;margin-inline:auto}
+.manifesto h2{color:var(--ink-on-beige);margin-inline:auto}
+.manifesto .eyebrow{color:var(--brass-dark)}
+.manifesto p{margin:32px 0 0}
+.manifesto .pull{color:var(--ink-on-beige)}
+
+/* chapters */
+.chapter{background:radial-gradient(ellipse 60% 50% at 18% 30%,rgba(198,161,91,.13),transparent 70%),var(--wall)}
+.split{display:grid;grid-template-columns:55fr 45fr;gap:72px;align-items:center}
+.split.reverse{grid-template-columns:45fr 55fr}
+.split figure{margin:0}
+.split figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.split .text{max-width:520px}
+.split.reverse .text{justify-self:end}
+@media(max-width:860px){
+  .split,.split.reverse{grid-template-columns:1fr;gap:48px}
+  .split.reverse figure{order:-1}
+  .split.reverse .text{justify-self:start}
+}
+.ritual-list{margin:48px 0 0;padding:0;list-style:none}
+.ritual-list li{display:grid;grid-template-columns:48px 1fr;gap:20px;padding:20px 0;
+  border-top:1px solid var(--hairline)}
+.ritual-list li:last-child{border-bottom:1px solid var(--hairline)}
+.ritual-list .num{font-style:italic;font-size:20px;color:var(--brass);line-height:1.4}
+.ritual-list h3{font-size:22px;margin:0 0 4px}
+.ritual-list p{margin:0;font-size:17px}
+
+/* interlude */
+.interlude{padding:0;background:var(--wall-3)}
+.interlude img{width:min(100%,1216px);margin-inline:auto;aspect-ratio:8/5;height:auto;
+  object-fit:cover;object-position:center 78%}
+@media(max-width:760px){.interlude img{aspect-ratio:4/5;object-position:center}}
+
+/* collection — editorial flow, no shop grid */
+#collection{background:radial-gradient(ellipse 55% 34% at 85% 6%,rgba(92,33,41,.30),transparent 70%),
+  radial-gradient(ellipse 50% 30% at 8% 55%,rgba(30,58,47,.34),transparent 70%),var(--wall)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);column-gap:72px;row-gap:104px}
+@media(max-width:820px){.grid{grid-template-columns:1fr;row-gap:72px}}
+.card{background:var(--wall-2)}
+.card.alt{background:var(--beige)}
+.card .meta{padding:30px 34px 36px;text-align:center}
+.card h3{font-size:27px;font-weight:500;letter-spacing:.01em;line-height:1.25}
+.card.alt h3{color:var(--ink-on-beige)}
+.card h3 button{background:none;border:0;padding:6px 0;cursor:pointer;color:inherit;
+  font:inherit;position:relative;min-height:44px}
+.card h3 button::after{content:"";position:absolute;left:0;bottom:2px;height:1px;width:0;
+  background:var(--brass);transition:width .5s ease}
+.card:hover h3 button::after,.card h3 button:focus-visible::after{width:100%}
+.card .desc{font-style:italic;font-size:16px;color:var(--muted);margin:4px 0 0;line-height:1.55}
+.card.alt .desc{color:#7A6248}
+.card .price{font-family:var(--sans);font-size:14px;letter-spacing:.1em;color:var(--cream);margin:16px 0 0}
+.card.alt .price{color:var(--ink-on-beige)}
+.tile{grid-column:1/-1;position:relative;overflow:hidden;background:var(--wall-3);border:0;padding:0;cursor:pointer;
+  width:100%;text-align:center}
+.tile img{width:100%;height:min(66svh,600px);object-fit:cover;object-position:center 40%}
+.tile--tiny img{object-position:center 90%}
+.tile::after{content:"";position:absolute;inset:0;background:rgba(18,12,7,.38);transition:background .4s}
+.tile:hover::after{background:rgba(18,12,7,.24)}
+.tile span{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;gap:16px;
+  align-items:center;justify-content:center;padding:24px;color:var(--cream);
+  font-family:var(--serif);font-style:italic;font-size:clamp(26px,3.6vw,38px);line-height:1.3;
+  text-shadow:0 2px 28px rgba(0,0,0,.65)}
+.tile small{font-family:var(--sans);font-style:normal;font-size:10px;font-weight:500;
+  letter-spacing:.28em;text-transform:uppercase;color:var(--brass)}
+
+/* carousel — one size everywhere, full-bleed */
+.carousel{position:relative;background:var(--wall-3)}
+.carousel .viewport{overflow:hidden;touch-action:pan-y;cursor:grab;aspect-ratio:4/5}
+.carousel .viewport:active{cursor:grabbing}
+.carousel .track{display:flex;height:100%;transition:transform .6s cubic-bezier(.22,.8,.3,1)}
+.carousel .slide{flex:0 0 100%;min-width:0;height:100%}
+.carousel .slide img{width:100%;height:100%;object-fit:cover;user-select:none;
+  -webkit-user-drag:none;pointer-events:none;transition:transform .6s ease}
+.card:hover .carousel .slide img{transform:scale(1.02)}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:48px;height:64px;
+  border:0;background:transparent;color:var(--cream);font-family:var(--serif);font-size:34px;
+  line-height:1;cursor:pointer;opacity:.55;transition:opacity .3s,color .3s;
+  display:flex;align-items:center;justify-content:center;text-shadow:0 1px 14px rgba(0,0,0,.85)}
+.car-btn:hover{opacity:1;color:var(--brass)}
+.carousel:hover .car-btn{opacity:.9}
+.car-prev{left:4px}.car-next{right:4px}
+.car-foot{position:absolute;left:16px;right:16px;bottom:14px;z-index:3;display:flex;
+  align-items:center;gap:16px}
+.car-dots{display:flex;gap:4px;flex:1}
+.car-dots button{flex:1;height:20px;border:0;padding:9px 0;background:transparent;cursor:pointer;
+  position:relative}
+.car-dots button::after{content:"";position:absolute;left:0;right:0;top:9px;height:1px;
+  background:rgba(241,232,216,.42);box-shadow:0 1px 6px rgba(0,0,0,.6);transition:background .3s}
+.car-dots button[aria-current="true"]::after{background:var(--brass);height:2px;top:8.5px}
+.car-count{font-family:var(--sans);font-size:10px;letter-spacing:.18em;color:var(--cream);
+  font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.85)}
+
+/* gifting on beige / footer */
+.gifting{background:radial-gradient(ellipse 60% 55% at 82% 20%,rgba(198,161,91,.30),transparent 70%),var(--beige);
+  color:var(--body-on-beige)}
+.gifting h2{color:var(--ink-on-beige)}
+.gifting .eyebrow{color:var(--brass-dark)}
+.gifting .pull{color:var(--ink-on-beige)}
+.gifting h3{color:var(--ink-on-beige);font-size:28px;margin:48px 0 0}
+.steps-section{background:radial-gradient(ellipse 65% 55% at 50% 0%,rgba(198,161,91,.16),transparent 70%),
+  linear-gradient(var(--wall),var(--wall-3));color:var(--body);text-align:center}
+.steps-section h2{margin-inline:auto}
+.steps-section .lede{margin-inline:auto}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;max-width:960px;
+  margin:72px auto 0;text-align:center}
+.step{border-top:1px solid var(--hairline);padding-top:32px}
+.step .num{font-style:italic;font-size:22px;color:var(--brass)}
+.step h3{font-size:24px;margin:12px 0 8px}
+.step p{margin:0;font-size:17px}
+.steps-section .btn{margin-top:72px}
+.steps-section .closing-line{font-style:italic;font-size:16px;color:var(--muted);margin:32px auto 0;max-width:560px}
+.steps-section .small{font-family:var(--sans);font-size:11px;letter-spacing:.14em;line-height:2.1;
+  text-transform:uppercase;color:var(--brass);margin:48px auto 0;max-width:720px}
+@media(max-width:760px){.steps{grid-template-columns:1fr;gap:40px}}
+footer{background:var(--wall-3);color:var(--cream);text-align:center;
+  border-top:1px solid var(--hairline);
+  padding:72px 0 calc(56px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+footer img.logo{height:110px;width:auto;margin:0 auto 32px}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 36px;margin-bottom:32px}
+footer nav a{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.22em;
+  text-transform:uppercase;text-decoration:none;padding:12px 0;min-height:44px;
+  display:inline-flex;align-items:center}
+footer nav a:hover{color:var(--brass)}
+footer p{font-family:var(--sans);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted);margin:8px 0;line-height:2}
+footer p a{color:var(--brass);text-decoration:none;padding:8px 4px}
+
+/* detail view — specs live here, and only here */
+dialog{border:0;background:radial-gradient(ellipse 60% 40% at 20% 0%,rgba(198,161,91,.13),transparent 70%),var(--wall);
+  color:var(--body);padding:0;width:100vw;max-width:none;height:100dvh;max-height:none;overflow:auto}
+dialog::backdrop{background:rgba(10,6,3,.82)}
+.lb-top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;
+  padding:16px 32px;background:rgba(18,12,7,.96);border-bottom:1px solid var(--hairline)}
+.lb-top .brandline{font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--brass)}
+.lb-close{background:none;border:0;cursor:pointer;color:var(--cream);min-height:48px;padding:12px 0 12px 24px;
+  font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase}
+.lb-close:hover{color:var(--brass)}
+.lb-grid{display:grid;grid-template-columns:58fr 42fr;gap:72px;width:min(1240px,100% - 128px);
+  margin-inline:auto;padding:56px 0 72px;align-items:start}
+.lb-media{position:sticky;top:112px}
+.lb-carousel .viewport{aspect-ratio:4/5;max-height:68dvh}
+.thumbs{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;margin-top:16px}
+.thumbs button{border:1px solid transparent;background:var(--wall-2);padding:0;cursor:pointer;
+  aspect-ratio:1;overflow:hidden;min-height:44px}
+.thumbs button img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.thumbs button[aria-current="true"]{border-color:var(--brass)}
+.lb-text .cat{font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--brass)}
+.lb-text h3{font-size:clamp(32px,4vw,42px);margin:12px 0 0}
+.lb-text .desc-line{font-style:italic;font-size:17px;color:var(--muted);margin:8px 0 0}
+.lb-text .price{font-family:var(--sans);font-size:16px;letter-spacing:.08em;color:var(--cream);margin:24px 0 0}
+.lb-text .price small{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.lb-text .story{margin:0;font-size:18px}
+.lb-text .holds{margin:24px 0 0}
+.lb-text .holds b{font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--brass);display:block;margin-bottom:8px}
+.sizes{display:flex;flex-wrap:wrap;gap:32px;margin-top:8px}
+.sizes button{background:none;border:0;border-bottom:1px solid transparent;cursor:pointer;
+  font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted);padding:12px 0;min-height:48px}
+.sizes button[aria-pressed="true"]{color:var(--cream);border-bottom-color:var(--brass)}
+.details{margin:0}
+.details>div{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:14px 0;
+  border-top:1px solid var(--hairline)}
+.details dt{font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--muted);padding-top:5px}
+.details dd{margin:0;font-family:var(--sans);font-size:13px;letter-spacing:.02em;color:var(--cream);line-height:1.7}
+.lb-cta{display:flex;width:100%;background:var(--burgundy);color:var(--cream);
+  border-color:var(--burgundy);margin-top:48px}
+.lb-cta:hover{background:var(--cream);border-color:var(--cream);color:var(--wall)}
+.lb-small{font-size:15px;font-style:italic;color:var(--muted);margin:20px 0 0}
+.related{width:min(1240px,100% - 128px);margin-inline:auto;padding:0 0 96px}
+.related .grid{margin-top:48px;row-gap:56px;grid-template-columns:repeat(3,1fr)}
+@media(max-width:960px){
+  .lb-grid{grid-template-columns:1fr;gap:48px;width:calc(100% - 48px);padding-top:32px}
+  .lb-media{position:static}
+  .related{width:calc(100% - 48px)}
+  .related .grid{grid-template-columns:1fr}
+  .lb-top{padding:12px 24px}
+  .details>div{grid-template-columns:118px 1fr;gap:16px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .carousel .track,.carousel .slide img,.card h3 button::after{transition:none}
+  .card:hover .carousel .slide img{transform:none}
+}
+.card .dims{font-size:13px;letter-spacing:.04em;color:var(--muted,#A68F6E);margin:6px 0 0;line-height:1.6}
+
+.tier-track{display:contents}.tier-nav{display:none}
+@media(max-width:760px){
+ .hero-img{object-position:center 62%}
+ .tier-grid{display:block}
+ .tier-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .tier-track::-webkit-scrollbar{display:none}
+ .tier-track .tier,.tier-track .tier-detective{flex:0 0 84%;scroll-snap-align:center}
+ .tier-track .tier img{max-width:none;width:100%}
+ .tier-nav{display:flex;align-items:center;justify-content:center;gap:22px;margin:2px 0 8px}
+ .tier-arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--brass);background:transparent;color:var(--cream);font-size:20px;cursor:pointer}
+ .tier-dots{display:flex;gap:10px}.tier-dot{width:9px;height:9px;border-radius:50%;border:1px solid var(--brass);background:transparent;padding:0;cursor:pointer}
+ .tier-dot.on{background:var(--brass)}
+ .tier-detective{margin-top:0}
+ .detective-stack{aspect-ratio:17/30;max-width:340px}
+}
+</style>
+<style>#mystery-group{position:relative;overflow:hidden}#mystery-group .wrap{position:relative;z-index:1}#mystery-group .scene{position:absolute;inset:0;opacity:.4;pointer-events:none;-webkit-mask-image:linear-gradient(transparent 20%,#000 55%,#000 88%,transparent);mask-image:linear-gradient(transparent 20%,#000 55%,#000 88%,transparent)}#mystery-group .scene img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:max(100%,1000px);height:auto;display:block;-webkit-mask-image:linear-gradient(transparent,#000 38%);mask-image:linear-gradient(transparent,#000 38%)}.hat{width:120px;height:auto;display:block;margin:64px auto 6px}</style>
+<style>.film-band{padding:84px 0;background:var(--wall);text-align:center}.film-band video{width:min(480px,calc(100% - 40px));aspect-ratio:9/16;object-fit:cover;border:1px solid var(--hairline);background:#000}.film-band .eyebrow{margin-bottom:34px}</style>
+</head>
+<body>
+
+<header id="site-header">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Vivitu — The Treasure Box, back to top">
+      <img src="" data-embed="vivitu-logo-gold.png" alt="" width="360" height="345">
+      <span>The Treasure Box</span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav class="main" id="main-nav" aria-label="Main">
+      <a href="#mystery">Mystery Box</a>
+      <a href="#collection">The Collection</a>
+      <a href="#ritual">The Ritual</a>
+      <a href="#gifting">Gifting</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <img class="hero-img" src="" data-embed="hero-dark-room.jpg" fetchpriority="high"
+       alt="The Pressed Flower in a candlelit room by the fireplace">
+  <div class="hero-in">
+    <p class="eyebrow">Vivitu · The Treasure Box</p>
+    <h1>A box for the things you cannot throw away.</h1>
+    <p class="sub">Vintage chests and suitcases, chosen one by one and filled with
+      your photographs — a Mystery Treasure Box to gather around, open slowly and
+      give as a gift.</p>
+    <div class="hero-ctas">
+      <a class="btn" href="#collection">Discover the collection</a>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">Scroll</div>
+</section>
+
+<section class="tier-band" id="inside" aria-label="What is inside the Mystery Treasure Box">
+  <div class="tier-in">
+    <div class="tier-intro">
+      <p class="eyebrow">What is inside?</p>
+      <h2>It's a Mystery Treasure Box, <em>but it can be filled with</em></h2>
+    </div>
+    <div class="tier-grid">
+      <div class="tier-track" id="tierTrack">
+      <div class="tier">
+        <img src="" data-embed="tier-tiny-secrets-original.jpg" alt="Tiny Secrets mini chests filled with photograph prints" loading="lazy">
+        <p class="price">€49</p><p class="size">Small</p>
+        <p class="mats">paper<br>magnets</p>
+      </div>
+      <div class="tier">
+        <img src="" data-embed="tier-long-way-home-original.jpg" alt="The Long Way Home chest filled with photograph prints" loading="lazy">
+        <p class="price">€99</p><p class="size">Medium</p>
+        <p class="mats">paper · puzzle<br>magnets · acrylic</p>
+      </div>
+      <div class="tier">
+        <img src="" data-embed="tier-big-night-original.jpg" alt="The Big Night chest filled with photograph prints" loading="lazy">
+        <p class="price">€149</p><p class="size">Big</p>
+        <p class="mats">metal · acrylic · puzzle<br>paper · magnets · book</p>
+      </div>
+      <div class="tier-detective">
+        <img src="" data-embed="tier-detective-slide.jpg" alt="The Detective Game, only in the 149 euro box" loading="lazy" style="width:100%;height:auto;display:block">
+      </div>
+      </div>
+      <div class="tier-nav"><button class="tier-arrow" id="tierPrev" aria-label="Previous box">&#8249;</button><div class="tier-dots" id="tierDots"></div><button class="tier-arrow" id="tierNext" aria-label="Next box">&#8250;</button></div>
+    </div>
+    <div class="tier-foot"><p>Bigger box.&nbsp; More valuable prints</p></div>
+  </div>
+</section>
+
+<section class="film-band" aria-label="The story of the Treasure Box film">
+  <p class="eyebrow">The story of the Treasure Box</p>
+  <video controls playsinline preload="metadata" poster="treasure-box-film-poster.jpg">
+    <source src="treasure-box-film.mp4" type="video/mp4">
+  </video>
+</section>
+
+<section class="manifesto" id="mystery">
+  <div class="wrap"><div class="col reveal">
+    <p class="eyebrow">The Mystery Treasure Box</p>
+    <h2>A little box full of memories.</h2>
+    <p>Looking for a gift that feels more personal than flowers, chocolates or another thing that ends up forgotten in a drawer? Give someone a little treasure chest filled with memories.</p>
+    <p>Every chest in this collection is a Mystery Treasure Box: a beautiful wooden box, filled with a surprise selection of photo treasures made from moments worth remembering.</p>
+    <p>Choose your favourite photos from the Vivitu galleries. I’ll turn them into a mystery collection of photo treasures — beautiful prints, puzzles or other photo gifts. You choose the memories; I’ll choose how they come to life.</p>
+    <p>And here’s the fun part: the materials and formats stay a surprise until the box is opened. The more valuable the box, the finer the materials inside.</p>
+    <p>Perfect for birthdays and Christmas, Valentine’s Day or anniversaries, thank-you gifts, a surprise for a friend, partner or family member, or to remember a special carnival, festival, holiday or celebration.</p>
+    <p class="pull">A gift with a personal story behind every photograph.</p>
+  </div></div>
+</section>
+
+<section class="steps-section" id="mystery-group">
+  <div class="scene" aria-hidden="true"><img src="" data-embed="group-gift-scene.jpg" alt=""></div>
+  <div class="wrap">
+    <p class="eyebrow">The Ultimate Group Gift</p>
+    <h2>One chest. Your favourite memories. A whole group of surprises.</h2>
+    <p class="lede">Many friends. Many gifts. Many separate purchases. Or one treasure chest that brings everyone together. Forget buying individual presents: give your friends something they can open, discover, laugh about, and take home. A handmade wooden treasure chest, filled with photographs from your favourite carnival, festival, birthday or company party — transformed into photo prints, photo books, metal prints and puzzles. Different materials, different formats, and plenty of memories.</p>
+    <svg class="hat" viewBox="0 0 120 70" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#c9a15a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 44C32 22 46 12 60 12S88 22 88 44"/><path d="M32 44L6 50C10 57 30 57 42 53M88 44l26 6c-4 7-24 7-36 3"/><path d="M32 44C46 51 74 51 88 44M42 53C52 58 68 58 78 53"/><path d="M60 12C54 2 44 3 46 10c2 3 8 2 14 2 6 0 12 1 14-2 2-7-8-8-14 2"/><path d="M44 24C52 20 68 20 76 24M40 32C52 27 68 27 80 32" opacity=".6"/></svg><p class="eyebrow" style="margin-top:8px">The Mystery Game</p>
+    <p class="lede">How well do you know your own crew? The chest isn’t just a gift. It’s an excuse to get everyone together.</p>
+    <div class="steps">
+      <div class="step"><div class="num">I</div><h3>Pick your memories</h3><p>You’re in charge of the memories. Browse the Vivitu galleries and select your favourite photographs. Send me your choices, and I’ll curate a collection and transform your moments into different physical photo products. You choose the photographs; I choose the materials.</p></div>
+      <div class="step"><div class="num">II</div><h3>Discover and play</h3><p>Gather your friends to cry and laugh at your pictures. Solve the mystery together.</p></div>
+      <div class="step"><div class="num">III</div><h3>Everyone takes home a gift</h3><p>When the game is over, everyone has a treasure. No winners. No losers. Just one very good excuse to relive the best moment together.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="manifesto">
+  <div class="wrap"><div class="col reveal">
+    <p class="eyebrow">The Treasure Box</p>
+    <h2>Chosen by a photographer, for what the night leaves behind.</h2>
+    <p>I spend my life at carnivals, festivals and weddings — the exact moments
+      people later need a box for. The treasure box is my selection: vintage
+      chests and suitcases, chosen one by one, each with a name of its own.</p>
+    <p>A drawer hides things away. A chest honours them — it sits in the room, it is
+      opened on quiet evenings, and one day someone you love lifts the lid and meets
+      your photographs, kept like treasure.</p>
+    <p class="pull">Your photographs inside — a story only you could give.</p>
+  </div></div>
+</section>
+
+<section class="chapter" id="ritual">
+  <div class="wrap split">
+    <figure class="reveal">
+      <img src="" data-embed="ritual-big-night-prints.jpg" loading="lazy"
+           alt="Vintage map suitcase closed on a dark desk beside a globe, lamp and landscape prints">
+    </figure>
+    <div class="text reveal">
+      <p class="eyebrow">I — The Ritual</p>
+      <h2>Keep. Give. Hand over.</h2>
+      <p class="lede">Opening, closing, handing over — the lid, the lock, the weight
+        in the hand. A box is not storage. It is a small ceremony, repeated for years.</p>
+      <ul class="ritual-list">
+        <li><span class="num">I</span><div>
+          <h3>Keep</h3>
+          <p>Your photographs, made into treasures on paper, fabric, glass, wood and
+            aluminium — kept together, in one beautiful place.</p></div></li>
+        <li><span class="num">II</span><div>
+          <h3>Give</h3>
+          <p>Filled with their photographs, it says: your story matters — here it is, kept somewhere beautiful.</p></div></li>
+        <li><span class="num">III</span><div>
+          <h3>Hand over</h3>
+          <p>One day the lid opens in other hands. The photographs inside become what
+            they inherit — and the box carries both of you.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="interlude">
+  <img src="" data-embed="interlude-brown-trunk.jpg" loading="lazy"
+       alt="A brown leather domed trunk on a round black coffee table in a dark living room, lit fireplace behind">
+</div>
+
+<section id="collection">
+  <div class="wrap">
+    <div class="col" style="text-align:center;max-width:640px;margin:0 auto 56px"><p class="eyebrow">The Collection</p><h2>Every box is a Mystery Treasure Box</h2><p style="margin-top:20px">Choose the chest you love. It arrives filled with a surprise selection of your own photos, made into photo treasures.</p></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="gifting" id="gifting">
+  <div class="wrap split reverse">
+    <div class="text reveal">
+      <p class="eyebrow">II — Gifting</p>
+      <h2>Given with love, received full.</h2>
+      <p class="lede">Every box is a gift, filled with photographs chosen for the
+        person who will lift the lid — so the opening itself becomes the present.</p>
+      <p>Whatever the occasion — and even for a goodbye that deserves better than a
+        drawer — the waiting, and the opening, become part of the gift.</p>
+      <p class="pull">Some things deserve a slower goodbye.</p>
+    </div>
+    <figure class="reveal">
+      <img src="" data-embed="box01-06.jpg" loading="lazy"
+           alt="The Promise tied with burgundy ribbon and dried flowers, taper candles in a dark room">
+    </figure>
+  </div>
+</section>
+
+<section class="steps-section">
+  <div class="wrap">
+    <p class="eyebrow">III — The Mystery Treasure Box</p>
+    <h2>The story inside is yours to discover.</h2>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img class="logo" src="" data-embed="vivitu-logo-gold.png" loading="lazy"
+         alt="Vivitu logo — a fingerprint spiral above the word vivitu">
+    <nav aria-label="Footer">
+      <a href="#collection">The Collection</a>
+      <a href="#ritual">The Ritual</a>
+      <a href="#gifting">Gifting</a>
+    </nav>
+    <p>Vivitu travels across NL · NRW · BE</p>
+    <p><a href="https://vivitu.eu">vivitu.eu</a> · MMXXVI</p>
+  </div>
+</footer>
+
+<dialog id="detail" aria-labelledby="lb-title">
+  <div class="lb-top">
+    <span class="brandline">Vivitu · The Treasure Box</span>
+    <button class="lb-close" id="lb-close" type="button">Close ×</button>
+  </div>
+  <div class="lb-grid">
+    <div class="lb-media">
+      <div id="lb-carousel"></div>
+      <div class="thumbs" id="lb-thumbs" role="group" aria-label="All photographs"></div>
+    </div>
+    <div class="lb-text">
+      <div class="cat" id="lb-cat"></div>
+      <h3 id="lb-title"></h3>
+      <p class="desc-line" id="lb-desc-line"></p>
+      <p class="price" id="lb-price"></p>
+      <hr class="rule">
+      <p class="story" id="lb-story"></p>
+      <p class="holds" id="lb-holds-row"><b id="lb-holds-label">What it holds:</b><span id="lb-holds"></span></p>
+      <hr class="rule">
+      <div id="lb-sizes"></div>
+      <dl class="details" id="lb-details"></dl>
+      <a class="btn lb-cta" href="https://vivitu.eu">Find your photos</a>
+    </div>
+  </div>
+  <div class="related">
+    <p class="eyebrow">You may also keep</p>
+    <div class="grid" id="related-grid"></div>
+  </div>
+</dialog>
+
+<script>
+var BOXES = [
+ {n:"01",name:"The Promise",desc:"for one photograph, rolled and waiting",
+  finish:"Hand-finished vintage finish with woven mesh panels and a brass clasp.",
+  holds:"One A4 print, rolled and waiting to be framed.",
+  sizes:[{label:null,price:"€49",outer:"35 × 12 × 11 cm",weight:"0.50 kg"}],
+  story:"Some moments deserve to wait for exactly the right day — a wedding, a signature, an anniversary you swore you would never forget. This long, quiet chest keeps that promise, and the photograph inside it, safe until the moment arrives."},
+ {n:"02",name:"The Long Way Home",desc:"for the journeys written all over your face",
+  finish:"Hand-finished vintage finish, old-world map print, leather-look straps and a padlock.",
+  holds:"Your travel photographs, made into a surprise selection of photo treasures on different materials.",
+  sizes:[{label:null,price:"€99",outer:"38 × 20 × 19 cm",weight:"1.15 kg"}],
+  story:"It looks like it has already travelled further than most of us. Map-worn, strap-bound, a little scarred in the right places. Filled with your photographs from the road, it will keep the journey when memory starts to blur."},
+ {n:"03",name:"First Love",desc:"for the photographs that still ache a little",
+  finish:"Hand-finished vintage finish with a printed rose, songbird and butterflies.",
+  holds:"Your favourite photographs, made into photo treasures — including the one you keep returning to.",
+  sizes:[{label:"38 cm",price:"€99",outer:"38 × 26 × 13 cm",weight:"2.09 kg"},
+         {label:"44 cm",price:"€149",outer:"44 × 32 × 16 cm",weight:"3.1 kg"}],
+  story:"For the romantic who keeps everything: the first photograph together, the face that still makes your chest ache a little, the moments you never want to lose. Soft roses on the outside, so nobody guesses how much heart is locked inside."},
+ {n:"04",name:"The Celebration",desc:"for one photograph worth celebrating",
+  finish:"Hand-finished vintage finish with an ornate brass handle and clasp.",
+  holds:"One A4 print, rolled and waiting to be framed.",
+  sizes:[{label:null,price:"€49",outer:"12 × 12 × 36 cm",weight:"0.66 kg"}],
+  story:"A gift that says: I thought about the moment you will open this, long before you did. Give it for a wedding, a birth, a new home — and let the waiting become part of the gift."},
+ {n:"05",name:"Everywhere You’ve Been",desc:"the whole world, folded into a suitcase",
+  finish:"Hand-finished vintage finish, antique world-map print in warm beige with leather-look trim.",
+  holds:"Your photographs from everywhere you have been, made into photo treasures on different materials.",
+  sizes:[{label:"38 cm",price:"€99",outer:"38 × 26 × 13 cm",weight:"2.17 kg"},
+         {label:"44 cm",price:"€149",outer:"44 × 32 × 16 cm",weight:"3.2 kg"}],
+  story:"The whole world, folded into a suitcase. For the ones who collect places instead of things — filled with your photographs, it is somewhere beautiful to keep the proof that you were really there."},
+ {n:"16",name:"Where You Haven’t Been Yet",desc:"a pale map, still waiting for its first journey",
+  finish:"Hand-finished vintage finish, pale world-map print with leather-look trim.",
+  sizes:[{label:"38 cm",price:"€99",outer:"38 × 26 × 13 cm",weight:"2.17 kg"},
+         {label:"44 cm",price:"€149",outer:"44 × 32 × 16 cm",weight:"3.2 kg"}],
+  story:"The same map as its beige sister, but pale — like a page before the first word is written. For the journeys still ahead of you: the honeymoon not yet taken, the country that is still only a name you say out loud. It arrives filled with your photographs, and one day the map will be the least interesting thing about it."},
+ {n:"06",name:"The Secret Drawer",desc:"for tiny photographs that carry whole years",
+  finish:"Hand-finished vintage finish, small map print with a brass clasp.",
+  sizes:[{label:null,price:"€49",outer:"17 × 10 × 9 cm",weight:"0.22 kg"}],
+  story:"Small enough to hide in a drawer, beautiful enough to leave on the table. Filled with your photographs in miniature — the faces and places that carry whole years inside them."},
+ {n:"07",name:"The Brave Heart",desc:"red, brave, a little bit theatrical",
+  finish:"Hand-finished vintage finish in deep red, with brass clasps.",
+  sizes:[{label:null,price:"€49",outer:"20 × 13 × 7 cm",weight:null}],
+  story:"Red, brave and a little bit theatrical — like the best nights of your life. Filled with your photographs, it holds only the moments that truly matter."},
+ {n:"08",name:"The Keeper",desc:"for heavy, tender photographs",
+  finish:"Hand-finished vintage finish, domed lid with leather-look trim and brass studs.",
+  sizes:[{label:"30 cm",price:"€99",outer:"30 × 20 × 15 cm",weight:"0.55 kg"},
+         {label:"40 cm",price:"€149",outer:"40 × 30 × 25 cm",weight:"1.55 kg"}],
+  story:"Domed like an old travelling trunk, dark as strong coffee. The keeper of the heavy, tender moments a house is built around — filled with your photographs, and kept safe."},
+ {n:"09",name:"Tiny Secrets",desc:"tiny chests, enormous feelings",
+  finish:"Hand-finished vintage finish, ornate gold floral lids. Sold individually, not as a Mystery Treasure Box.",
+  sizes:[{label:"Sold individually",price:"€15",outer:"8 × 5 × 6 cm each",weight:"0.06 kg each"}],
+  story:"Tiny chests for tiny secrets. A face you love, printed small enough to hold in your palm. A moment only you would understand. Small boxes, enormous feelings."},
+ {n:"10",name:"The Big Night",desc:"room for a whole chapter of your life",
+  finish:"Hand-finished vintage finish in deep red, black straps and a padlock.",
+  sizes:[{label:null,price:"€149",outer:"54 × 28 × 30 cm",weight:"2.4 kg"}],
+  story:"The big one. The statement. Black straps, a padlock, and room for a whole chapter of your life — filled with your photographs from the carnival, the wedding, the years you refuse to let fade. When this lid closes, it sounds like a decision."},
+ {n:"11",name:"The Pressed Flower",desc:"for delicate photographs, pressed like flowers",
+  finish:"Hand-finished vintage finish, embossed floral panels and a domed lid.",
+  sizes:[{label:null,price:"€99",outer:"30 × 23 × 21 cm",weight:"0.95 kg"}],
+  story:"Flowers pressed into dark wood, like a garden that learned to keep secrets. Filled with your photographs — the delicate moments that deserve better than a drawer."},
+ {n:"12",name:"Younger Me",desc:"for photographs and the people you used to be",
+  finish:"Hand-finished vintage finish in deep red-brown wood, a domed lid with a narrow slot, brass fittings and a padlock.",
+  sizes:[{label:null,price:"€49",outer:"18.5 × 12 × 14 cm",weight:"0.30 kg"}],
+  story:"Small, domed and deep red, like something that was packed a hundred years ago and never quite unpacked. Fill it with photographs and one day someone you love will open it and meet the people you used to be."},
+ {n:"13",name:"The Little Theatre",desc:"open it slowly; some things deserve ceremony",
+  finish:"Hand-finished vintage finish with an ornate baroque print.",
+  sizes:[{label:"38 cm",price:"€99",outer:"38 × 26 × 13 cm",weight:"2.17 kg"},
+         {label:"44 cm",price:"€149",outer:"44 × 32 × 16 cm",weight:"3.2 kg"}],
+  story:"Ornate, dramatic, unapologetic. This is not storage — this is a small theatre for your photographs, made into photo treasures. Open it slowly. Some things deserve a little ceremony."},
+ {n:"14",name:"The Whole Story",desc:"the size of a life well kept",
+  finish:"Hand-finished vintage finish in warm brown, leather-look straps and twin brass locks.",
+  sizes:[{label:"40 cm",price:"€99",outer:"40 × 23.5 × 16.5 cm",weight:"1.13 kg"},
+         {label:"45 cm",price:"€149",outer:"45 × 30.5 × 20 cm",weight:"1.7 kg"}],
+  story:"Warm wood, leather straps, brass that has seen things. The size of a life well kept, filled with your photographs — not one chapter, but the whole story. In two sizes: the smaller for the moments closest to your heart, the larger when a whole family’s history needs room."}
+];
+
+var PHOTO_NOTES = {"box01": ["open on a candlelit dressing table before an oval mirror, holding one rolled photograph tied with a red ribbon", "styled scene, closed three-quarter on writing desk in moody study, leather chair, books, brass desk lamp", "styled scene, on a hallway console under gilt mirror, sconces, staircase behind", "styled scene, front view on marble counter of private wine-tasting bar, stools, bottle shelves, pendants", "styled scene, open with bottle lying inside on coffee table in music room, grand piano, cello, floor lamp", "styled scene, wedding gift: burgundy ribbon and dried flowers, taper candles", "styled scene, cellar shelf among dark bottles, lantern glow", "styled scene, anniversary dinner, two wine glasses, blank burgundy card", "styled scene, beside fireplace with wrapped gift on dark rug", "styled scene, closed on a dark writing desk with candlelight"], "box02": ["open and filled with colourful carnival photographs, more prints around it", "styled scene, low at the padlock corner with its brass key, on a library bookshelf among old books", "styled scene, closed three-quarter front-left on marble fireplace mantel, candlesticks, landscape painting, eucalyptus", "styled scene, closed front on kitchen counter, pantry shelves with jars, copper pans, candle, oranges", "styled scene, side view on a wide staircase tread, banister, lantern, landscape prints", "styled scene, open with travel journal, closed passports, vintage film camera", "styled scene, closed on sideboard with antique globe left, candle and books behind", "styled scene, open with envelopes and landscape postcards, candle left", "styled scene, open on rug beside burgundy velvet reading chair, maps spilling out", "styled scene, closed on a dark table in a green-walled room"], "box03": ["open, its rose-printed lid raised, filled with colourful carnival photographs, more prints around it", "styled scene, closed three-quarter on carved sideboard, moody dining room, dark floral wallpaper, gilt mirror, candelabra", "styled scene, close high diagonal on grand piano lid, candelabra, music room, complete suitcase with margin", "styled scene, upright front view leaning against tall bookcase, library ladder, sconces", "styled scene, both sizes stacked flat on leather ottoman, panelled hallway, sconces, staircase shadow", "styled scene, open filled with dark clothbound books and reading glasses, candle glow", "styled scene, open craft tools: thread spools, scissors, ribbons, pincushion, lamp light", "styled scene, open letters tied with burgundy ribbon and dried roses on dark velvet, candle", "styled scene, closed bedside, warm brass lamp and novel, dark bedroom", "styled scene, closed on a dark table by candlelight"], "box04": ["open tall chest with a rolled carnival photograph print rising from it, conservatory at night", "styled scene, emerald fireplace room evening, tall chest on side table", "styled scene, closed three-quarter on bedside table, tufted headboard, bedside lamp, alarm clock, bedroom", "styled scene, on a staircase landing console, banister, landscape paintings, sconce", "styled scene, front view on drinks cabinet in drawing room, decanters, leather club chairs, fireplace mantel", "styled scene, open with bottle standing inside on pantry counter, shelves of jars and copper pots, pendant", "styled scene, host gift at set dinner table with candles", "styled scene, wine cellar stone arch, bottle racks, lantern", "styled scene, new Year: champagne coupe beside, gold confetti, warm bokeh", "styled scene, library shelf between old clothbound books, brass lamp"], "box05": ["open beige map suitcase filled with colourful carnival photographs, more prints around it", "styled scene, closed on bench in dark entry hallway, coat hooks+coat, lantern right", "styled scene, closed on bookshelf shelf between old books, picture light", "styled scene, closed centrepiece on long dark dining table, candelabra, chairs in shadow", "styled scene, closed on stool in dark green-tiled vintage bathroom, towels, brass tap, candle", "styled scene, both sizes stacked in under-staircase reading nook, lantern+books left", "styled scene, closed on writing desk, antique globe right, landscape travel prints, brass lamp", "styled scene, open high angle with rolled maps, leather notebook, vintage camera", "styled scene, closed on rug beside leather armchair, red throw, floor lamp", "styled scene, closed on a dark desk with books and candlelight"], "box16": ["open pale map suitcase filled with colourful carnival photographs, more prints around it on a dark table", "styled scene, closed on dark kitchen counter, copper pans, candle, lemons", "styled scene, closed on dressing table, brass jewellery dish, perfume, oval mirror candle reflection", "styled scene, closed on staircase landing, red runner, lantern right", "styled scene, closed on rug beside black upright piano, candle, music room", "styled scene, both sizes stacked in bedroom corner beside dark wardrobe, lamp left", "styled scene, open with dark journal + twine-tied letters, fountain pen, candle right", "styled scene, closed on dark window seat at night, moonlit window, candle + novel", "styled scene, open on charcoal bedding with folded burgundy/green knitwear, bedside lamp", "styled scene, closed before a fireplace in a dark sitting room"], "box06": ["open above a photograph puzzle spreading into loose pieces on a dark table, candlelight beside it", "styled scene, closed on round side table in dark library nook, bookshelves, leather armchair, candle", "styled scene, closed on a grand piano lid, candelabra, music room", "styled scene, closed front view on entry-hall bench, coats/hat on hooks, lantern, boots", "styled scene, back three-quarter view on potting bench in dark conservatory, houseplants, lantern", "styled scene, open with rings and pearl necklace on dressing table, perfume bottle for scale", "styled scene, bedside table with watch, glasses and book stack, lamp glow", "styled scene, open with old brass keys on desk, open drawer below, sealed envelope and fountain pen", "styled scene, closed on mantelpiece among tall candles, fireplace glow below", "styled scene, closed on a dark desk beneath a gilt painting, candle beside"], "box07": ["open deep-red chest holding carnival photographs, more colourful prints around it on red velvet", "styled scene, closed front view on ledge in panelled room, brass lamp glow at edge", "styled scene, closed three-quarter on walnut writing desk in candlelit library, bookshelves, candle and brass lamp", "styled scene, on a dark stone fireplace mantel, fire glow below, candles and brass clock", "styled scene, closed on dark marble cafe table at night, espresso cup, candle", "styled scene, open make-up and perfume on dark vanity", "styled scene, open postcards and instant landscape/architecture prints, no faces", "styled scene, closed bedside with clothbound novel and vintage wristwatch", "styled scene, open sewing kit: thread spools, buttons, ribbon, scissors", "styled scene, closed on a dark table beside a red velvet chair"], "box08": ["open domed chest filled with colourful carnival photographs, more prints on the dark table around it", "styled scene, close low front corner in dark study, bookshelves and globe behind, candle beside", "styled scene, closed on antique sideboard in candlelit dining room, candelabra, set table behind", "styled scene, closed front on runner rug in moody hallway, arched doorway, brass sconces", "styled scene, both sizes side by side in moody conservatory at night, plants and lanterns", "styled scene, open at foot of dark bed, burgundy knitted blanket spilling out", "styled scene, open indoor picnic on dark rug, wine bottle and glasses inside, candles", "styled scene, closed on stone hearth beside fireplace, logs and folded throw", "styled scene, open on walnut desk with tied letters and blank-cover photo albums", "styled scene, closed beside a dark bed with a warm lamp"], "box09": ["three tiny ornate chests open on a wooden table with small portrait prints inside, dark roses and candlelight", "styled scene, three closed on low table in fireside sitting room, fireplace, velvet armchair, rug", "three tiny ornate chests open with small portrait prints inside, dark roses and candlelight", "styled scene, three closed front view on kitchen dresser, copper pans, dark jars, dried herbs, candle", "styled scene, three ascending one per staircase step, banister, framed landscapes, lantern", "styled scene, two open each holding a gold wedding ring, third closed, dried dark roses", "styled scene, one open spilling brass coins, large brass key in front for scale", "styled scene, three closed on bookshelf among tall old books", "styled scene, three closed on vanity among tall perfume bottles, tray and hairbrush", "styled scene, three tiny chests closed on a dark desk among old books"], "box10": ["open on dark linen with candle, dried flowers and a key, four frameless prints separated around and inside the chest, whole box in frame", "styled scene, closed close low front in a theatre foyer, burgundy velvet curtains and a warm sconce", "styled scene, closed front on a rug in a grand entrance hall, curved staircase and tall candles", "styled scene, closed front in an industrial loft at night, dark brick, tall night windows and a leather sofa", "styled scene, open with a gold carnival mask and dark feathers, burgundy curtain and dressing-room bulbs behind", "styled scene, open with burgundy, emerald and gold costume fabrics, wardrobe clothes and a warm lamp behind", "styled scene, closed beside a theatre dressing mirror with warm bulbs, dark curtain and hat stand", "styled scene, open filled with vinyl records in plain dark sleeves, headphones on top, lamp and candle glow", "open chest filled with colourful carnival photographs, a print leaning against it", "open chest with a colourful carnival photograph print inside, globe and lamp beside"], "box11": ["open on a velvet window seat at night, filled with colourful carnival photograph prints, candle and book beside, full moon through the window", "styled scene, closed three-quarter on dark walnut vanity with candles and perfume bottles", "styled scene, in a candlelit room by the fireplace", "styled scene, closed on a grand piano, embossed panel, clasp and handle, piano keys low in frame", "styled scene, closed front view on console before bookshelf, brass lamp beside", "styled scene, closed side/end view showing domed profile and scalloped feet/base on dark sideboard with potted plant and candle", "styled scene, open with blank envelopes tied with twine and dried pressed flowers, writing desk with letter opener, wax seal and candle", "styled scene, closed three-quarter on round tea table with dark teapot, steaming tea cup and dried flowers", "styled scene, closed angled view on vanity before ornate dark mirror reflecting candle glow, hair brushes and perfume beside", "styled scene, closed on a vanity in a dark room"], "box12": ["open chest filled with colourful carnival photographs, more prints on the dark table around it", "styled scene, open-lid on a walnut desk in a candlelit study, tall old books, candle and brass lamp, small prints and letters inside", "styled scene, open-lid on a bedside table, warm lamp, novel and reading glasses, small prints inside", "styled scene, open-lid on a sideboard with a brass candelabra and gilt landscape painting, prints and twine-tied letters inside", "styled scene, closed on a library shelf between tall old books, small brass key beside it", "styled scene, closed front on stone hearth before glowing fireplace, log basket, fire tools", "styled scene, closed three-quarter on writing desk, wax-sealed envelopes, fountain pen, desk lamp", "styled scene, closed on an upright piano with candelabra and sheet music, piano keys low in frame", "styled scene, high over the domed lid on a dark kitchen counter, copper pans, pantry jars, candle and oranges", "styled scene, closed on a side table beside a cognac leather armchair, mustard knitted throw, floor lamp"], "box13": ["open ornate chest filled with colourful carnival photographs on red velvet theatre seats", "styled scene, close low corner-led on stage floorboards, spotlight pool, burgundy curtain, complete suitcase with margin", "styled scene, closed three-quarter on marble console, entry hall, gilt mirror, staircase shadow, candles", "styled scene, upright front view on apothecary counter, jar shelves, brass scale, candle", "styled scene, nested pair open on luggage rack, vintage hotel room, brass bed shadow, wall lamp", "styled scene, open with vintage camera, pocket watch and clothbound books, desk lamp", "styled scene, open theatre dressing table, perfume bottles and pearls, vanity bulbs", "styled scene, stacked pair beside glowing fireplace, firelight", "styled scene, top-down travel flat-lay on charcoal blanket, scarf, gloves, key, notebook", "styled scene, closed on a dark sofa with candles beside"], "box14": ["open treasure box filled with colourful carnival photographs, a photo puzzle, acrylic print and photo gifts", "styled scene, closed handle raised on patterned rug in vintage hotel lobby, reception desk and brass luggage cart", "styled scene, closed front on hallway console under gilt mirror, twin sconces, staircase behind", "styled scene, closed three-quarter front-left on dark stone kitchen counter, copper pans and dark jars behind, candle beside", "styled scene, high front view, brass lock plates prominent, on window seat by rain-streaked night window, burgundy curtains, candle", "styled scene, open photo albums and twine-tied letters on dark sideboard, candles behind", "styled scene, closed on floor beside burgundy velvet reading chair, dark-shade floor lamp", "styled scene, open with pocket watch, brass keys, velvet pouch, dark envelopes on dresser", "styled scene, closed before a fireplace in a dark room", "open chest with carnival photograph prints and a small calendar inside, brick wall and lamp behind"]};
+
+function cardPrice(b){ return b.sizes.map(function(s){ return s.price; }).join(" / "); }
+var PHOTO_SRCS = { "14":["box14-01.jpg","box14-02.jpg","box14-03.jpg","box14-04.jpg","box14-05.jpg","box14-06.jpg","box14-07.jpg","box14-08.jpg","box14-09.jpg","box14-10.jpg"] };
+var EMBED={"tier-detective-slide.jpg": "tier-detective-slide.jpg", "box14-treasure-filled.jpg": "box14-treasure-filled.jpg", "box01-01.jpg": "box01-01.jpg", "box01-02.jpg": "box01-02.jpg", "box01-03.jpg": "box01-03.jpg", "box01-04.jpg": "box01-04.jpg", "box01-05.jpg": "box01-05.jpg", "box01-06.jpg": "box01-06.jpg", "box01-07.jpg": "box01-07.jpg", "box01-08.jpg": "box01-08.jpg", "box01-09.jpg": "box01-09.jpg", "box01-10.jpg": "box01-10.jpg", "box02-01.jpg": "box02-01.jpg", "box02-02.jpg": "box02-02.jpg", "box02-03.jpg": "box02-03.jpg", "box02-04.jpg": "box02-04.jpg", "box02-05.jpg": "box02-05.jpg", "box02-06.jpg": "box02-06.jpg", "box02-07.jpg": "box02-07.jpg", "box02-08.jpg": "box02-08.jpg", "box02-09.jpg": "box02-09.jpg", "box02-10.jpg": "box02-10.jpg", "box03-01.jpg": "box03-01.jpg", "box03-02.jpg": "box03-02.jpg", "box03-03.jpg": "box03-03.jpg", "box03-04.jpg": "box03-04.jpg", "box03-05.jpg": "box03-05.jpg", "box03-06.jpg": "box03-06.jpg", "box03-07.jpg": "box03-07.jpg", "box03-08.jpg": "box03-08.jpg", "box03-09.jpg": "box03-09.jpg", "box03-10.jpg": "box03-10.jpg", "box04-01.jpg": "box04-01.jpg", "box04-02.jpg": "box04-02.jpg", "box04-03.jpg": "box04-03.jpg", "box04-04.jpg": "box04-04.jpg", "box04-05.jpg": "box04-05.jpg", "box04-06.jpg": "box04-06.jpg", "box04-07.jpg": "box04-07.jpg", "box04-08.jpg": "box04-08.jpg", "box04-09.jpg": "box04-09.jpg", "box04-10.jpg": "box04-10.jpg", "box05-01.jpg": "box05-01.jpg", "box05-02.jpg": "box05-02.jpg", "box05-03.jpg": "box05-03.jpg", "box05-04.jpg": "box05-04.jpg", "box05-05.jpg": "box05-05.jpg", "box05-06.jpg": "box05-06.jpg", "box05-07.jpg": "box05-07.jpg", "box05-08.jpg": "box05-08.jpg", "box05-09.jpg": "box05-09.jpg", "box05-10.jpg": "box05-10.jpg", "box06-01.jpg": "box06-01.jpg", "box06-02.jpg": "box06-02.jpg", "box06-03.jpg": "box06-03.jpg", "box06-04.jpg": "box06-04.jpg", "box06-05.jpg": "box06-05.jpg", "box06-06.jpg": "box06-06.jpg", "box06-07.jpg": "box06-07.jpg", "box06-08.jpg": "box06-08.jpg", "box06-09.jpg": "box06-09.jpg", "box06-10.jpg": "box06-10.jpg", "box07-01.jpg": "box07-01.jpg", "box07-02.jpg": "box07-02.jpg", "box07-03.jpg": "box07-03.jpg", "box07-04.jpg": "box07-04.jpg", "box07-05.jpg": "box07-05.jpg", "box07-06.jpg": "box07-06.jpg", "box07-07.jpg": "box07-07.jpg", "box07-08.jpg": "box07-08.jpg", "box07-09.jpg": "box07-09.jpg", "box07-10.jpg": "box07-10.jpg", "box08-01.jpg": "box08-01.jpg", "box08-02.jpg": "box08-02.jpg", "box08-03.jpg": "box08-03.jpg", "box08-04.jpg": "box08-04.jpg", "box08-05.jpg": "box08-05.jpg", "box08-06.jpg": "box08-06.jpg", "box08-07.jpg": "box08-07.jpg", "box08-08.jpg": "box08-08.jpg", "box08-09.jpg": "box08-09.jpg", "box08-10.jpg": "box08-10.jpg", "box09-01.jpg": "box09-01.jpg", "box09-02.jpg": "box09-02.jpg", "box09-03.jpg": "box09-03.jpg", "box09-04.jpg": "box09-04.jpg", "box09-05.jpg": "box09-05.jpg", "box09-06.jpg": "box09-06.jpg", "box09-07.jpg": "box09-07.jpg", "box09-08.jpg": "box09-08.jpg", "box09-09.jpg": "box09-09.jpg", "box09-10.jpg": "box09-10.jpg", "box10-01.jpg": "box10-01.jpg", "box10-02.jpg": "box10-02.jpg", "box10-03.jpg": "box10-03.jpg", "box10-04.jpg": "box10-04.jpg", "box10-05.jpg": "box10-05.jpg", "box10-06.jpg": "box10-06.jpg", "box10-07.jpg": "box10-07.jpg", "box10-08.jpg": "box10-08.jpg", "box10-09.jpg": "box10-09.jpg", "box10-10.jpg": "box10-10.jpg", "box11-01.jpg": "box11-01.jpg", "box11-02.jpg": "box11-02.jpg", "box11-03.jpg": "box11-03.jpg", "box11-04.jpg": "box11-04.jpg", "box11-05.jpg": "box11-05.jpg", "box11-06.jpg": "box11-06.jpg", "box11-07.jpg": "box11-07.jpg", "box11-08.jpg": "box11-08.jpg", "box11-09.jpg": "box11-09.jpg", "box11-10.jpg": "box11-10.jpg", "box12-01.jpg": "box12-01.jpg", "box12-02.jpg": "box12-02.jpg", "box12-03.jpg": "box12-03.jpg", "box12-04.jpg": "box12-04.jpg", "box12-05.jpg": "box12-05.jpg", "box12-06.jpg": "box12-06.jpg", "box12-07.jpg": "box12-07.jpg", "box12-08.jpg": "box12-08.jpg", "box12-09.jpg": "box12-09.jpg", "box12-10.jpg": "box12-10.jpg", "box13-01.jpg": "box13-01.jpg", "box13-02.jpg": "box13-02.jpg", "box13-03.jpg": "box13-03.jpg", "box13-04.jpg": "box13-04.jpg", "box13-05.jpg": "box13-05.jpg", "box13-06.jpg": "box13-06.jpg", "box13-07.jpg": "box13-07.jpg", "box13-08.jpg": "box13-08.jpg", "box13-09.jpg": "box13-09.jpg", "box13-10.jpg": "box13-10.jpg", "box14-01.jpg": "box14-01.jpg", "box14-02.jpg": "box14-02.jpg", "box14-03.jpg": "box14-03.jpg", "box14-04.jpg": "box14-04.jpg", "box14-05.jpg": "box14-05.jpg", "box14-06.jpg": "box14-06.jpg", "box14-07.jpg": "box14-07.jpg", "box14-08.jpg": "box14-08.jpg", "box14-09.jpg": "box14-09.jpg", "box14-10.jpg": "box14-10.jpg", "box16-01.jpg": "box16-01.jpg", "box16-02.jpg": "box16-02.jpg", "box16-03.jpg": "box16-03.jpg", "box16-04.jpg": "box16-04.jpg", "box16-05.jpg": "box16-05.jpg", "box16-06.jpg": "box16-06.jpg", "box16-07.jpg": "box16-07.jpg", "box16-08.jpg": "box16-08.jpg", "box16-09.jpg": "box16-09.jpg", "box16-10.jpg": "box16-10.jpg", "group-gift-scene.jpg": "group-gift-scene.jpg", "hero-dark-room.jpg": "hero-dark-room.jpg", "interlude-brown-trunk.jpg": "interlude-brown-trunk.jpg", "ritual-big-night-prints.jpg": "ritual-big-night-prints.jpg", "tier-big-night-original.jpg": "tier-big-night-original.jpg", "tier-detective-duck-original.jpg": "tier-detective-duck-original.jpg", "tier-detective-footprint-original.jpg": "tier-detective-footprint-original.jpg", "tier-detective-golden-tap-original.jpg": "tier-detective-golden-tap-original.jpg", "tier-long-way-home-original.jpg": "tier-long-way-home-original.jpg", "tier-tiny-secrets-original.jpg": "tier-tiny-secrets-original.jpg", "tile-tiny-secrets.jpg": "tile-tiny-secrets.jpg", "vivitu-logo-gold.png": "vivitu-logo-gold.png"};
+document.querySelectorAll("[data-embed]").forEach(function(el){el.src=EMBED[el.getAttribute("data-embed")];});
+function photosFor(b){
+  return PHOTO_NOTES["box" + b.n].map(function(note, i){
+    var num = ("0" + (i + 1)).slice(-2);
+    return { src:EMBED[PHOTO_SRCS[b.n] ? PHOTO_SRCS[b.n][i] : "box" + b.n + "-" + num + ".jpg"], note:note,
+             alt:b.name + " — " + note };
+  });
+}
+
+function makeCarousel(b, opts){
+  opts = opts || {};
+  var photos = photosFor(b), index = opts.start || 0;
+  var root = document.createElement("div");
+  root.className = "carousel";
+  root.setAttribute("role","region");
+  root.setAttribute("aria-roledescription","carousel");
+  root.setAttribute("aria-label","Photographs of " + b.name);
+  var viewport = document.createElement("div"); viewport.className = "viewport";
+  var track = document.createElement("div"); track.className = "track";
+  photos.forEach(function(p, i){
+    var slide = document.createElement("div"); slide.className = "slide";
+    slide.setAttribute("role","group"); slide.setAttribute("aria-roledescription","slide");
+    slide.setAttribute("aria-label",(i + 1) + " of " + photos.length);
+    var img = document.createElement("img");
+    img.src = p.src; img.alt = p.alt; img.decoding = "async"; img.draggable = false;
+    img.loading = i === index ? "eager" : "lazy";
+    slide.appendChild(img); track.appendChild(slide);
+  });
+  viewport.appendChild(track); root.appendChild(viewport);
+  function navBtn(cls, label, glyph, dir){
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "car-btn " + cls;
+    btn.setAttribute("aria-label", label); btn.textContent = glyph;
+    btn.addEventListener("click", function(e){ e.stopPropagation(); go(index + dir); });
+    root.appendChild(btn);
+  }
+  navBtn("car-prev","Previous photograph of " + b.name,"\u2039",-1);
+  navBtn("car-next","Next photograph of " + b.name,"\u203a",1);
+  var foot = document.createElement("div"); foot.className = "car-foot";
+  var dots = document.createElement("div"); dots.className = "car-dots";
+  var dotBtns = photos.map(function(p, i){
+    var d = document.createElement("button");
+    d.type = "button"; d.tabIndex = -1;
+    d.setAttribute("aria-label","Go to photograph " + (i + 1) + " of " + b.name);
+    d.addEventListener("click", function(e){ e.stopPropagation(); go(i); });
+    dots.appendChild(d); return d;
+  });
+  var count = document.createElement("div"); count.className = "car-count";
+  foot.appendChild(dots); foot.appendChild(count); root.appendChild(foot);
+  function go(i){
+    index = ((i % photos.length) + photos.length) % photos.length;
+    track.style.transform = "translateX(-" + (index * 100) + "%)";
+    count.textContent = (index + 1) + " / " + photos.length;
+    dotBtns.forEach(function(d, j){
+      if (j === index) d.setAttribute("aria-current","true");
+      else d.removeAttribute("aria-current");
+    });
+    if (opts.onChange) opts.onChange(index, photos[index]);
+  }
+  var startX = null, startY = null;
+  viewport.addEventListener("pointerdown", function(e){ startX = e.clientX; startY = e.clientY; });
+  viewport.addEventListener("pointerup", function(e){
+    if (startX === null) return;
+    var dx = e.clientX - startX, dy = e.clientY - startY; startX = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(index + (dx < 0 ? 1 : -1));
+    else if (Math.abs(dx) < 8 && Math.abs(dy) < 8 && opts.onTap) opts.onTap(index);
+  });
+  viewport.addEventListener("pointercancel", function(){ startX = null; });
+  go(index);
+  return { el:root, go:go, getIndex:function(){ return index; } };
+}
+
+function makeCard(b, i){
+  var card = document.createElement("article");
+  card.className = "card" + (i % 2 === 1 ? " alt" : "");
+  var carousel = makeCarousel(b, { onTap:function(idx){ openBox(i, idx); } });
+  card.appendChild(carousel.el);
+  var meta = document.createElement("div"); meta.className = "meta";
+  var h3 = document.createElement("h3");
+  var nameBtn = document.createElement("button");
+  nameBtn.type = "button"; nameBtn.textContent = b.name;
+  nameBtn.setAttribute("aria-label","Open " + b.name + " — its story and details");
+  nameBtn.addEventListener("click", function(){ openBox(i, carousel.getIndex()); });
+  h3.appendChild(nameBtn);
+  var desc = document.createElement("p"); desc.className = "desc";
+  desc.textContent = b.desc.charAt(0).toUpperCase() + b.desc.slice(1) + ".";
+  var price = document.createElement("p"); price.className = "price";
+  price.textContent = cardPrice(b);
+  meta.appendChild(h3); meta.appendChild(desc); meta.appendChild(price); var dims=document.createElement("p"); dims.className="dims"; dims.innerHTML=b.sizes.map(function(x){return (x.label?x.label+" — ":"")+x.price+" · approx. "+x.outer;}).join("<br>"); meta.appendChild(dims);
+  card.appendChild(meta);
+  return card;
+}
+
+var TILES = { 6:{ box:2, img:"box03-07.jpg",
+                  alt:"First Love styled open and filled with craft tools, thread and ribbon",
+                  eyebrow:"First Love",
+                  text:"First Love, for the work of your hands." },
+              12:{ box:9, img:"tile-tiny-secrets.jpg", cls:"tile--tiny",
+                  alt:"Tiny Secrets — three tiny ornate chests on a wooden table in a burgundy library, beside old books, glasses and a candle" } };
+
+var grid = document.getElementById("grid");
+BOXES.forEach(function(b, i){
+  grid.appendChild(makeCard(b, i));
+  var t = TILES[i + 1];
+  if (t){
+    var tile = document.createElement("button");
+    tile.type = "button"; tile.className = "tile" + (t.cls ? " " + t.cls : "");
+    tile.setAttribute("aria-label","Open " + BOXES[t.box].name);
+    tile.innerHTML = '<img src="' + EMBED[t.img] + '" alt="' + t.alt + '" loading="lazy">' +
+      (t.text ? '<span><small>' + t.eyebrow + '</small>' + t.text + '</span>' : '');
+    tile.addEventListener("click", function(){ openBox(t.box, 0); });
+    grid.appendChild(tile);
+  }
+});
+
+/* detail view */
+var dialog = document.getElementById("detail");
+var lbCarousel = null, current = null, currentSize = 0;
+
+function detailRows(b, s){
+  var rows = [];
+  if (b.sizes.length > 1)
+    rows.push(["Sizes", b.sizes.map(function(x){ return x.label + " — " + x.price + " · " + x.outer; }).join("  /  ")]);
+  rows.push(["Outer", "approx. " + s.outer + "  (W × D × H)"]);
+  if (s.weight) rows.push(["Weight", s.weight]);
+  rows.push(["Finish", b.finish]);
+  rows.push(["Handmade", "Made by hand in a vintage finish, so dimensions are approximate " +
+    "and grain and patina vary. Small variations are the signature, not a flaw."]);
+  rows.push(["Care", "Wipe with a dry cloth; keep away from radiators."]);
+  return rows.map(function(r){
+    return "<div><dt>" + r[0] + "</dt><dd>" + r[1] + "</dd></div>";
+  }).join("");
+}
+function renderSize(){
+  var s = current.sizes[currentSize];
+  document.getElementById("lb-price").innerHTML = s.price +
+    " <small>incl. VAT" + (current.n === "09" ? " · per piece, sold individually" : "") + "</small>";
+  document.getElementById("lb-details").innerHTML = detailRows(current, s);
+  document.querySelectorAll("#lb-sizes button").forEach(function(btn, j){
+    btn.setAttribute("aria-pressed", j === currentSize ? "true" : "false");
+  });
+}
+function openBox(i, startIndex){
+  current = BOXES[i]; currentSize = 0;
+  document.getElementById("lb-cat").textContent = current.n === "09" ? "Tiny Secrets · Sold individually" : "Mystery Treasure Box";
+  document.getElementById("lb-title").textContent = current.name;
+  document.getElementById("lb-desc-line").textContent =
+    current.desc.charAt(0).toUpperCase() + current.desc.slice(1) + ".";
+  document.getElementById("lb-story").textContent = current.story;
+  var printBox = current.n === "01" || current.n === "04";
+  var showHolds = ["01","02","03","04","05"].indexOf(current.n) !== -1;
+  document.getElementById("lb-holds-row").style.display = showHolds ? "" : "none";
+  document.getElementById("lb-holds-label").style.display = printBox ? "none" : "";
+  document.getElementById("lb-holds").textContent = !showHolds ? "" :
+    (printBox ? "What it holds: " + current.holds : current.holds);
+  var sizesHost = document.getElementById("lb-sizes");
+  sizesHost.innerHTML = "";
+  if (current.sizes.length > 1){
+    var wrap = document.createElement("div"); wrap.className = "sizes";
+    wrap.setAttribute("role","group"); wrap.setAttribute("aria-label","Choose a size");
+    current.sizes.forEach(function(s, j){
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.textContent = s.label + " — " + s.price;
+      btn.addEventListener("click", function(){ currentSize = j; renderSize(); });
+      wrap.appendChild(btn);
+    });
+    sizesHost.appendChild(wrap);
+  }
+  renderSize();
+  var thumbs = document.getElementById("lb-thumbs");
+  thumbs.innerHTML = "";
+  var thumbBtns = photosFor(current).map(function(p, j){
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.setAttribute("aria-label","Photograph " + (j + 1) + " of " + current.name);
+    var img = document.createElement("img");
+    img.src = p.src; img.alt = ""; img.loading = "lazy";
+    btn.appendChild(img);
+    btn.addEventListener("click", function(){ if (lbCarousel) lbCarousel.go(j); });
+    thumbs.appendChild(btn); return btn;
+  });
+  var host = document.getElementById("lb-carousel");
+  host.innerHTML = "";
+  lbCarousel = makeCarousel(current, { start:startIndex || 0,
+    onChange:function(idx){
+      thumbBtns.forEach(function(btn, j){
+        if (j === idx) btn.setAttribute("aria-current","true");
+        else btn.removeAttribute("aria-current");
+      });
+    } });
+  lbCarousel.el.classList.add("lb-carousel");
+  host.appendChild(lbCarousel.el);
+  var related = document.getElementById("related-grid");
+  related.innerHTML = "";
+  [1,2,3].forEach(function(off){
+    var j = (i + off) % BOXES.length;
+    related.appendChild(makeCard(BOXES[j], j));
+  });
+  if (!dialog.open){
+    if (typeof dialog.showModal === "function") dialog.showModal();
+    else dialog.setAttribute("open","");
+  }
+  dialog.scrollTop = 0;
+}
+document.getElementById("lb-close").addEventListener("click", function(){ dialog.close(); });
+dialog.addEventListener("keydown", function(e){
+  if (!lbCarousel) return;
+  if (e.key === "ArrowRight") lbCarousel.go(lbCarousel.getIndex() + 1);
+  if (e.key === "ArrowLeft") lbCarousel.go(lbCarousel.getIndex() - 1);
+});
+
+/* header + menu + reveal */
+var header = document.getElementById("site-header");
+function onScroll(){ header.classList.toggle("scrolled", window.scrollY > window.innerHeight * 0.72); }
+window.addEventListener("scroll", onScroll, { passive:true }); onScroll();
+var menuBtn = document.getElementById("menu-btn");
+var mainNav = document.getElementById("main-nav");
+menuBtn.addEventListener("click", function(){
+  var open = mainNav.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  if (open) header.classList.add("scrolled");
+});
+mainNav.querySelectorAll("a").forEach(function(a){
+  a.addEventListener("click", function(){
+    mainNav.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded","false");
+  });
+});
+if ("IntersectionObserver" in window &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  }, { threshold:.12 });
+  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+} else {
+  document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+}
+</script>
+
+<script>
+(function(){var t=document.getElementById('tierTrack');if(!t)return;var cards=t.children,dots=document.getElementById('tierDots');
+for(var i=0;i<cards.length;i++){(function(i){var d=document.createElement('button');d.className='tier-dot'+(i==0?' on':'');d.setAttribute('aria-label','Box '+(i+1));d.onclick=function(){cards[i].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})};dots.appendChild(d)})(i)}
+function cur(){var best=0,bd=1e9;for(var i=0;i<cards.length;i++){var r=cards[i].getBoundingClientRect(),d=Math.abs(r.left+r.width/2-innerWidth/2);if(d<bd){bd=d;best=i}}return best}
+t.addEventListener('scroll',function(){var c=cur();for(var i=0;i<dots.children.length;i++)dots.children[i].className='tier-dot'+(i==c?' on':'')},{passive:true});
+document.getElementById('tierPrev').onclick=function(){var c=Math.max(0,cur()-1);cards[c].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})};
+document.getElementById('tierNext').onclick=function(){var c=Math.min(cards.length-1,cur()+1);cards[c].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})};
+})();
+</script>
+</body>
+</html>
