@@ -128,7 +128,7 @@ nav.main a:hover{color:var(--brass)}
 .tier-foot::before,.tier-foot::after{content:"";flex:1;border-top:1px solid var(--hairline)}
 .tier-foot p{font-size:clamp(28px,2.8vw,44px);color:var(--cream);margin:0;white-space:nowrap}
 @media(max-width:1100px){.tier-grid{grid-template-columns:1fr 1fr 1fr;gap:30px}.tier-detective{grid-column:1/-1;border-left:0;border-top:1px solid var(--hairline);padding:52px 0 0;margin-left:0}.detective-stack{max-width:340px;margin-inline:auto}}
-@media(max-width:760px){.tier-band{padding:56px 0}.tier-in{width:calc(100% - 40px);padding:48px 0 44px}.tier-grid{grid-template-columns:1fr;gap:60px}.tier img{max-width:460px;margin-inline:auto}.tier-foot p{white-space:normal;text-align:center}.detective-stack{aspect-ratio:17/30;max-width:340px}}
+@media(max-width:760px){.tier-band{padding:56px 0}.tier-in{width:calc(100% - 40px);padding:48px 0 44px}.tier-grid{grid-template-columns:1fr;gap:60px}.tier img{max-width:460px;margin-inline:auto}.tier-foot{flex-direction:column;gap:20px;text-align:center}.tier-foot::before,.tier-foot::after{width:100%}.tier-foot p{white-space:normal;text-align:center}.detective-stack{aspect-ratio:17/30;max-width:340px}}
 
 /* manifesto on warm beige */
 .manifesto{background:radial-gradient(ellipse 70% 55% at 50% 0%,rgba(198,161,91,.28),transparent 70%),var(--beige);
@@ -342,6 +342,7 @@ dialog::backdrop{background:rgba(10,6,3,.82)}
 </style>
 <style>#mystery-group{position:relative;overflow:hidden}#mystery-group .wrap{position:relative;z-index:1}#mystery-group .scene{position:absolute;inset:0;opacity:.4;pointer-events:none;-webkit-mask-image:linear-gradient(transparent 20%,#000 55%,#000 88%,transparent);mask-image:linear-gradient(transparent 20%,#000 55%,#000 88%,transparent)}#mystery-group .scene img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:max(100%,1000px);height:auto;display:block;-webkit-mask-image:linear-gradient(transparent,#000 38%);mask-image:linear-gradient(transparent,#000 38%)}.hat{width:120px;height:auto;display:block;margin:64px auto 6px}</style>
 <style>.film-band{padding:84px 0;background:var(--wall);text-align:center}.film-band video{width:min(480px,calc(100% - 40px));aspect-ratio:9/16;object-fit:cover;border:1px solid var(--hairline);background:#000}.film-band .eyebrow{margin-bottom:34px}</style>
+<style>@media(max-width:760px){html,body{overflow-x:hidden}img,video{max-width:100%}.btn{text-align:center}.gift-grid{justify-content:flex-start}.tier .price{white-space:normal!important;text-align:center}h1,h2,h3,p{text-align:center}.manifesto p,.steps-section p,.chapter p,.gifting p{text-align:left}}</style>
 </head>
 <body>
 
@@ -408,7 +409,8 @@ dialog::backdrop{background:rgba(10,6,3,.82)}
       </div>
       <div class="tier-nav"><button class="tier-arrow" id="tierPrev" aria-label="Previous box">&#8249;</button><div class="tier-dots" id="tierDots"></div><button class="tier-arrow" id="tierNext" aria-label="Next box">&#8250;</button></div>
     </div>
-    <div class="tier-foot"><p>Bigger box.&nbsp; More valuable prints</p><p style="margin-top:28px"><a class="btn" href="https://vivitu.eu">Find your photos</a></p></div>
+    <div class="tier-foot"><p>Bigger box.&nbsp; More valuable prints</p></div>
+<div style="text-align:center;margin-top:36px"><a class="btn" href="https://vivitu.eu">Find your photos</a></div>
   </div>
 </section>
 
